@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del nombre escrito a la persona identificada</title>
+<meta name="claude:search" content="Prototipo de investigación en humanidades digitales sobre normalización de nombres e identificadores en la codificación XML-TEI de un censo de personas esclavizadas de Sopetrán, Antioquia, 1849, editado por coloniaLab. Se elige un registro y se ven lado a lado el documento, la transcripción, el código y lo que se puede consultar, con una matriz de decisiones de codificación. Incluye un relevamiento de etiquetas y un experimento de recodificación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b6168,#9aa7a9);--teal:light-dark(#0b5d63,#5cc3c9);--tint:light-dark(#e8f2f2,#13262a);--rule:light-dark(#d9dddf,#26363a);--warn:light-dark(#9a3b12,#f0a07a);--code:light-dark(#f5f7f7,#0a1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+a{color:var(--teal)}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.lead{font-size:18px;max-width:68ch;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:40px 0 28px}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:14px}
+header h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:14px}
+</style>
+<header class="wrap">
+  <div class="kicker">Dispositivo de investigación de la tesis «TEI como tecnología de representación del conocimiento: un estudio de caso de coloniaLab» · Maestría en Humanidades Digitales (UNTREF) · Silvia Bustos · prototipo v0.1, diciembre de 2026 · Primer eje de análisis</div>
+  <h1>Del nombre escrito a la persona identificada</h1>
+  <p class="lead">¿Cómo inciden la normalización de los nombres y la asignación de identificadores en la posibilidad de reconocer a una misma persona esclavizada en las listas de Sopetrán de 1845 y 1849, y de evaluar la incertidumbre de ese vínculo? Elegí una mención y seguila desde el manuscrito hasta el código XML-TEI y lo que finalmente se puede consultar.</p>
+  <div class="links">
+    <a href="https://colonialab.org/items/show/239">Edición en coloniaLab</a>
+    <a href="https://colonialab.org/series">Series de coloniaLab</a>
+    <a href="#heredados">Identificadores de 1845</a><a href="#matriz">Matriz</a><a href="#eje">Eje de contrastación</a><a href="#relevamiento">Relevamiento</a><a href="#experimento">Experimento</a><a href="#uso">Cómo funciona</a>
+  </div>
+</header>
+
+<style>
+.viewer{background:var(--tint);padding:28px 0 36px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.picker button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.picker button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}}
+.layer{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.layer h3{font-size:17px;margin:0}
+.layer .n{font-size:12px;color:var(--teal);font-weight:600}
+.layer pre{background:var(--code);padding:10px;border-radius:6px;margin:0;white-space:pre-wrap;line-height:1.45}
+.tok-t{color:var(--teal)}.tok-c{color:var(--warn);font-style:italic}
+.big{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;line-height:1.15}
+.toggle{display:flex;gap:6px}.toggle button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;min-height:36px;font-size:13px}
+.toggle button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:600}
+.q{font-size:14px;border-left:3px solid var(--teal);padding-left:10px}
+.q.no{border-color:var(--warn)}
+mark{background:none;color:var(--warn);font-weight:600}
+</style>
+<div class="viewer">
+ <div class="wrap">
+  <div class="picker" id="picker" role="group" aria-label="Menciones del censo de 1849"></div>
+  <div class="layers">
+    <div class="layer"><span class="n">Capa 1</span><h3>Documento histórico</h3><div id="L1"></div></div>
+    <div class="layer"><span class="n">Capa 2</span><h3>Representación editorial</h3>
+      <div class="toggle" role="group" aria-label="Lectura"><button id="bO" aria-pressed="false">Original</button><button id="bR" aria-pressed="true">Regularizada</button></div>
+      <div id="L2"></div></div>
+    <div class="layer"><span class="n">Capa 3</span><h3>Representación computacional</h3><pre id="L3"></pre></div>
+    <div class="layer"><span class="n">Capa 4</span><h3>Lo que se puede consultar</h3><div id="L4"></div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Fragmentos tomados del archivo XML-TEI publicado por coloniaLab (censo-ahsf-sopetran-1849.xml), consultado el 18 de diciembre de 2026. El código está levemente abreviado para la lectura (se omiten etiquetas de celda). Las lecturas de las capas 1 y 4 son preliminares.</p>
+ </div>
+</div>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+</style>
+<section id="heredados" class="wrap">
+  <h2>Diez menciones de 1849 llevan un identificador creado para 1845</h2>
+  <p class="lead">En la lista de 1849 los identificadores siguen una serie correlativa (de #c000815 a #c000882), salvo diez. En esas diez filas, el equipo reemplazó el identificador previsto por el de una persona del censo de 1845. El motivo quedó solo en un comentario del código («she's in 1845», «he's in 1845»), que no se ve en la interfaz ni se puede consultar.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fila</th><th>Mención en 1849</th><th>Edad</th><th>@ref usado</th><th>Identificador previsto (comentado)</th></tr></thead><tbody id="hbody"></tbody></table></div>
+  <p class="note">Identificadores leídos en el XML fuente publicado por coloniaLab; el número de fila sigue el orden de aparición. Falta hacer el cotejo con la lista de 1845 (edades esperables, homónimos, grafías). Ese cotejo es el que va a clasificar cada vínculo como respaldado, ambiguo o contradictorio.</p>
+</section>
+
+<section id="matriz" class="wrap">
+  <h2>Ficha de cotejo: matriz de decisiones por mención</h2>
+  <p class="lead" id="mtitle"></p>
+  <table class="stack"><thead><tr><th>Categoría</th><th>Evidencia en el código</th><th>Consecuencia para el conocimiento</th></tr></thead><tbody id="mbody"></tbody></table>
+  <p class="note">Las ocho categorías (segmentación, identificación, clasificación, normalización, relacionalidad, incertidumbre, recuperabilidad, trazabilidad) organizan el análisis de cada registro. Una celda vacía significa que el registro no aporta evidencia para esa categoría.</p>
+</section>
+
+<style>
+.axis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+@media(max-width:760px){.axis{grid-template-columns:minmax(0,1fr)}}
+.axis>div{padding:20px;border-right:1px solid var(--rule)}
+.axis>div:last-child{border-right:0}
+.axis h3{color:var(--teal)}
+.axis ul{margin:0;padding-left:18px}.axis li{margin-bottom:8px}
+.arrow{font-size:13px;color:var(--mute);margin-bottom:6px}
+</style>
+<section id="eje" class="wrap">
+  <h2>Gran parte de lo que se decide no queda escrito en el archivo como dato</h2>
+  <p class="lead">El eje del dispositivo compara tres niveles: lo que el proyecto declara, lo que efectivamente codifica y lo que esa codificación permite consultar. En el censo de Sopetrán de 1849 aparecen las primeras distancias.</p>
+  <div class="axis">
+    <div><div class="arrow">1 →</div><h3>Lo declarado</h3><ul>
+      <li>Los criterios están fuera del archivo, en las páginas «Criterios» y «Marcado e interfaz» del sitio.</li>
+      <li>Dentro del archivo, <code>&lt;editorialDecl&gt;</code> está vacío (<code>&lt;p/&gt;</code>) y <code>&lt;summary/&gt;</code> también.</li>
+      <li>La descripción física conserva una plantilla sin completar: «Manuscrito, # folios».</li>
+      <li>El modelo publicado (McCarl et al., 2026) asigna a cada persona estado, género y edad fechados en una personografía aparte.</li></ul></div>
+    <div><div class="arrow">2 →</div><h3>Lo implementado</h3><ul>
+      <li>Cada persona es una fila de tabla: <code>&lt;persName ref&gt;</code> con nombre y apellido, más <code>&lt;num type="age"&gt;</code>.</li>
+      <li>La condición jurídica y el sexo no van sobre la persona en el texto: surgen de la lista y del <code>xml:id</code> de la división (<code>lista-2-clase-1-hombres</code>).</li>
+      <li>La identidad entre 1845 y 1849 se resuelve reutilizando el identificador de 1845 y dejando una nota en comentario: <code>&lt;!-- she's in 1845 … --&gt;</code>.</li>
+      <li>Las dudas se marcan con <code>&lt;unclear&gt;</code> o con un comentario <code>&lt;!-- ? --&gt;</code>.</li></ul></div>
+    <div><div class="arrow">3</div><h3>Lo posibilitado</h3><ul>
+      <li>Se pueden recuperar nombres, variantes gráficas y edades.</li>
+      <li>Para saber si alguien también aparece en 1845, hay que seguir el identificador hasta la personografía: el criterio de esa decisión no se puede consultar.</li>
+      <li>Los comentarios quedan fuera de toda consulta estructurada y de la interfaz.</li>
+      <li>La incertidumbre se distingue en lectura (<code>unclear</code>), pero no en la identificación de personas.</li></ul></div>
+  </div>
+</section>
+
+<style>
+.bars{display:grid;gap:10px;max-width:820px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.bar code{font-size:13px}
+.track{background:var(--tint);height:22px;border-radius:4px;overflow:hidden}
+.fill{background:var(--teal);height:100%}
+.fill.w{background:var(--warn)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+</style>
+<section id="relevamiento" class="wrap">
+  <h2>La normalización está muy marcada; la identificación, casi nada</h2>
+  <p class="lead">Este es un relevamiento de las 68 menciones de la lista de 1849. Las intervenciones sobre la grafía se pueden consultar elemento por elemento. Las decisiones de identidad entre censos no tienen ningún elemento propio.</p>
+  <div class="bars" id="bars"></div>
+  <p class="note">Conteos de la prueba piloto sobre la edición de 1849; las categorías se superponen. Los identificadores heredados y los comentarios de vinculación se verificaron en el XML fuente. Se van a reproducir con Python, lxml y XPath.</p>
+</section>
+
+<style>
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.exp{grid-template-columns:minmax(0,1fr)}}
+.exp pre{background:var(--code);padding:14px;border-radius:8px;margin:0;white-space:pre-wrap;line-height:1.45}
+.res{margin-top:24px}
+.res td:first-child{white-space:normal;font-weight:500}
+.ok{color:var(--teal);font-weight:600}.ko{color:var(--warn);font-weight:600}
+</style>
+<section id="experimento" class="wrap">
+  <h2>Experimento: el mismo niño, dos modelos posibles</h2>
+  <p class="lead">Este es el componente de recodificación controlada. A la izquierda, cómo está codificado Félix Velázquez (10 años, hijo de mujer esclavizada nacido libre). A la derecha, una alternativa hipotética que convierte en dato las decisiones que hoy están en comentarios. Después se hacen las mismas preguntas a las dos versiones.</p>
+  <div class="exp">
+    <div><h3>A · Codificación publicada</h3><pre id="expA"></pre></div>
+    <div><h3>B · Recodificación hipotética</h3><pre id="expB"></pre></div>
+  </div>
+  <table class="res stack"><thead><tr><th>Consulta</th><th>Versión A</th><th>Versión B</th></tr></thead><tbody id="rbody"></tbody></table>
+  <p class="note">La versión B la escribí para el experimento: no es una propuesta de corrección a coloniaLab. Muestra que cada alternativa de modelado habilita y cierra preguntas distintas, y que convertir una conjetura en dato también tiene costos (puede volver «hecho» lo que era una hipótesis editorial).</p>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.step{border-top:3px solid var(--teal);padding-top:12px}
+.step b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:19px;margin-bottom:4px}
+footer{padding:40px 0 60px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer ul{padding-left:18px}
+</style>
+<section id="uso" class="wrap">
+  <h2>Cómo funciona el dispositivo dentro de la investigación</h2>
+  <p class="lead">El dispositivo no ilustra resultados: es el instrumento con el que se producen. Cada registro pasa por el mismo recorrido, y lo que se observa queda registrado en la matriz con su ruta en el XML, para que se pueda rastrear.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<footer class="wrap">
+  <p><strong>Fuentes del prototipo</strong></p>
+  <ul>
+    <li>coloniaLab. (2025). <em>Lista de personas esclavizadas e hijos nacidos en libertad, Sopetrán, Antioquia, República de la Nueva Granada, 4 de enero de 1849</em> [Edición digital XML-TEI; transcripción y marcado de M. Noda-López y C. McCarl]. <a href="https://colonialab.org/items/show/239">colonialab.org/items/show/239</a></li>
+    <li>McCarl, C. (2025). ¿Cómo editar los censos de personas esclavizadas? <em>Journal of the Text Encoding Initiative</em>, (19). <a href="https://doi.org/10.4000/15qdw">doi.org/10.4000/15qdw</a></li>
+    <li>McCarl, C., Arriaga-Arango, E., Meï, S. y Machado Fehrs, B. (2026). A model for the digital edition of inventories of enslaved persons. <em>Scholarly Editing</em>, 43.</li>
+  </ul>
+  <p>Prototipo académico sin fines comerciales. Los nombres de las personas registradas se reproducen tal como los publica la edición de coloniaLab.</p>
+</footer>
+
+<script>
+{
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=s=>esc(s).replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="tok-c">$1</span>').replace(/(&lt;\/?[a-zA-Z]+)((?:\s[^&]*?)?)(\/?&gt;)/g,'<span class="tok-t">$1</span>$2<span class="tok-t">$3</span>');
+
+const R=[
+{id:'maria',btn:'María Antonia Meri, 36',folio:'63r',lista:'Lista 1 · personas esclavizadas',clase:'Primera clase',
+ orig:'Maria Antonia Meri · 36',reg:'María Antonia Meri · 36',
+ xml:`<persName ref="#c000815">
+  <forename><choice><orig>Maria</orig>
+    <reg>María</reg></choice> Antonia</forename>
+  <surname>Meri</surname>
+</persName>
+<num type="age">36</num>`,
+ q:[['ok','Buscar «María» encuentra la forma regularizada y la original.'],['ok','La edad (36) se puede extraer como número.'],['no','«Esclavizada» y «primera clase» no son atributos de la persona: se infieren de la división donde está la fila.']],
+ m:{Segmentación:['Una fila de tabla = una persona.','La unidad editorial copia la unidad administrativa del censo.'],
+    Identificación:['persName con ref="#c000815".','Le asigna una identidad estable, que permite enlazarla con la personografía.'],
+    Clasificación:['La clase está en el head de la división, no en la persona.','Para filtrar por clase hay que navegar la jerarquía.'],
+    Normalización:['choice orig «Maria» / reg «María».','Se conservan las dos formas: buena trazabilidad gráfica.'],
+    Relacionalidad:['',''],Incertidumbre:['',''],
+    Recuperabilidad:['num type="age".','Edad consultable, pero sin fecha de referencia en el texto.'],
+    Trazabilidad:['pb n="63r" con facs.','Se puede volver a la imagen del folio.']}},
+{id:'lorenza',btn:'Lorenza Lujano, 40',folio:'63r',lista:'Lista 1 · personas esclavizadas',clase:'Primera clase',
+ orig:'[Lorenza] Lujano · 40',reg:'[Lorenza] Lujano · 40',
+ xml:`<persName ref="#c000818">
+  <forename><unclear>Lorenza</unclear></forename>
+  <surname>Lujano</surname>
+</persName>
+<num type="age">40</num>`,
+ q:[['ok','Se puede listar todo nombre de lectura dudosa (//unclear).'],['no','La identidad sigue siendo única (c000818) aunque la lectura del nombre sea incierta.']],
+ m:{Segmentación:['Una fila = una persona.',''],
+    Identificación:['ref="#c000818" sobre un nombre de lectura insegura.','La incertidumbre de la lectura no se traslada a la identidad: la persona queda identificada igual.'],
+    Clasificación:['Clase heredada de la división.',''],
+    Normalización:['',''],Relacionalidad:['',''],
+    Incertidumbre:['unclear en el nombre de pila, sin @reason ni @cert.','Se sabe que hay duda, pero no cuánta ni por qué.'],
+    Recuperabilidad:['','Se pueden recuperar los nombres dudosos como conjunto.'],
+    Trazabilidad:['pb n="63r".','La duda se puede verificar contra el facsímil.']}},
+{id:'catarina',btn:'Catarina Viana, 38',folio:'63r',lista:'Lista 1 · personas esclavizadas',clase:'Primera clase',
+ orig:'Catarina Viana · 38',reg:'Catarina Viana · 38',
+ xml:`<!-- she's in 1845 <persName ref="#c000824"> -->
+<persName ref="#c000527">
+  <forename>Catarina</forename>
+  <surname>Viana</surname>
+</persName>
+<num type="age">38</num>`,
+ q:[['ok','Siguiendo ref="#c000527" se llega a la misma entrada que en el censo de 1845.'],['no','No se puede consultar en qué se basó la identificación (nombre, edad, ambos).'],['no','El identificador original de 1849 (c000824) solo sobrevive en un comentario.']],
+ m:{Segmentación:['',''],
+    Identificación:['El ref apunta a c000527 (la persona de 1845); el id propio de 1849 quedó comentado.','Se decide que son la misma persona: la decisión más fuerte del registro.'],
+    Clasificación:['',''],Normalización:['',''],
+    Relacionalidad:['Vínculo 1845–1849 por reutilización del identificador.','La continuidad entre censos existe, pero es implícita.'],
+    Incertidumbre:['Sin marca de certeza sobre la identificación.','Una conjetura editorial aparece como un hecho.'],
+    Recuperabilidad:['Comentario XML.','Los comentarios no se procesan en consultas ni se muestran en la interfaz.'],
+    Trazabilidad:['«she\'s in 1845» en inglés, interno al equipo.','Deja rastro de la decisión, pero solo para quien lee el código fuente.']}},
+{id:'felix',btn:'Félix Velázquez, 10',folio:'64r–v',lista:'Lista 2 · hijos de mujeres esclavizadas nacidos libres',clase:'Varones (división «hombres»)',
+ orig:'Felis Velasqz · 10',reg:'Félix Velázquez · 10',
+ xml:`<!-- he's in 1845 <persName ref="#c000855"> -->
+<persName ref="#c000559">
+  <forename><choice>
+    <orig><unclear>Felis</unclear></orig>
+    <reg>Félix</reg></choice></forename>
+  <!-- modernizamos aquí, aunque
+       puede cambiar el sonido -->
+  <surname><choice><abbr>Velasqz</abbr>
+    <expan>Velázquez</expan></choice></surname>
+</persName>
+<num type="age">10</num>`,
+ q:[['ok','La forma «Felis» y la abreviatura «Velasqz» siguen disponibles.'],['ok','Se vincula con 1845 por el identificador c000559.'],['no','La duda sobre si modernizar «Felis» como «Félix» queda solo en un comentario.']],
+ m:{Segmentación:['Fila en la división lista-2-clase-…-hombres.','Sexo y condición quedan codificados por posición, no por atributo.'],
+    Identificación:['ref reutilizado de 1845 (c000559).','Se afirma la continuidad del niño entre censos.'],
+    Clasificación:['«Nacido libre» se deduce de la lista 2.','La condición jurídica, central para la historia de la manumisión, no está en la persona dentro del texto.'],
+    Normalización:['orig «Felis» → reg «Félix»; abbr «Velasqz» → expan «Velázquez».','Normalizar el nombre puede alterar la forma oral registrada: el equipo lo advierte.'],
+    Relacionalidad:['No se marca la relación con su madre.','La familia, que el documento supone, no queda en el modelo.'],
+    Incertidumbre:['unclear dentro de orig, más un comentario.','Doble incertidumbre (lectura y regularización); solo una es consultable.'],
+    Recuperabilidad:['','Se pueden buscar las dos formas; la decisión, no.'],
+    Trazabilidad:['Comentario en español.','Rastro del criterio, pero fuera de la estructura.']}},
+{id:'concepcion',btn:'Concepción Villa, 12',folio:'64r–v',lista:'Lista 2 · hijos de mujeres esclavizadas nacidos libres',clase:'Varones (división «hombres»)',
+ orig:'Concepcion Villa · 12',reg:'Concepción Villa · 12',
+ xml:`<persName ref="#c000852">
+  <forename><choice><orig>Concepcion</orig>
+    <reg>Concepción</reg></choice></forename>
+  <!-- ? -->
+  <surname>Villa</surname>
+</persName>
+<num type="age">12</num>`,
+ q:[['ok','Nombre y edad consultables.'],['no','La duda («?») del equipo no se puede recuperar ni se sabe a qué se refiere.']],
+ m:{Segmentación:['Fila en una división de varones.','Un nombre que hoy leeríamos como femenino queda clasificado por la lista donde aparece, sin otra marca.'],
+    Identificación:['ref="#c000852".',''],
+    Clasificación:['Sexo por posición en la división.','Lo que dice el documento y lo que deduce el editor no se distinguen en el texto.'],
+    Normalización:['orig/reg con tilde.',''],Relacionalidad:['',''],
+    Incertidumbre:['Comentario «<!-- ? -->» entre nombre y apellido.','Una duda editorial sin objeto ni grado: queda invisible.'],
+    Recuperabilidad:['',''],Trazabilidad:['','La duda no se puede atribuir a una lectura concreta.']}}
+];
+
+const H=[[10,'Catarina Viana',38,'#c000527','#c000824'],[41,'Félix Velázquez',10,'#c000559','#c000855'],[46,'Pascual Velázquez',17,'#c000557','#c000860'],[47,'Isabel Vergara',6,'#c000551','#c000861'],[51,'Luisa Velázquez',7,'#c000545','#c000865'],[54,'Concepción Meri',8,'#c000549','#c000868'],[60,'Dolores Velázquez',8,'#c000547','#c000874'],[62,'Frutosa Ruiz',11,'#c000569','#c000876'],[67,'Valentina Ruiz',17,'#c000568','#c000881'],[68,'Juana Madrid',17,'#c000576','#c000882']];
+document.getElementById('hbody').innerHTML=H.map(([f,n,e,r,c])=>`<tr><td>${f}</td><td>${esc(n)}</td><td>${e}</td><td><code>${r}</code></td><td><code>${c}</code></td></tr>`).join('');
+const pick=document.getElementById('picker');
+pick.innerHTML=R.map(r=>`<button data-id="${r.id}" aria-pressed="false">${esc(r.btn)}</button>`).join('');
+let cur=R[3],mode='reg';
+function render(){
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id));
+  document.getElementById('L1').innerHTML=`<div class="big">Folio ${esc(cur.folio)}</div><div>${esc(cur.lista)}</div><div class="note">${esc(cur.clase)}</div><a href="https://colonialab.org/items/show/239">Ver el facsímil en coloniaLab</a>`;
+  document.getElementById('bO').setAttribute('aria-pressed',mode==='orig');
+  document.getElementById('bR').setAttribute('aria-pressed',mode==='reg');
+  document.getElementById('L2').innerHTML=`<div class="big">${esc(cur[mode])}</div><div class="note">${mode==='orig'?'Lectura conservadora (orig/abbr)':'Lectura normalizada (reg/expan)'}</div>`;
+  document.getElementById('L3').innerHTML=hl(cur.xml);
+  document.getElementById('L4').innerHTML=cur.q.map(([k,t])=>`<div class="q ${k==='no'?'no':''}">${k==='ok'?'Se puede: ':'No se puede: '}${esc(t)}</div>`).join('');
+  document.getElementById('mtitle').textContent=`Registro seleccionado: ${cur.reg}, ${cur.lista.toLowerCase()}.`;
+  document.getElementById('mbody').innerHTML=Object.entries(cur.m).map(([k,[e,c]])=>`<tr><td>${k}</td><td>${e?`<code>${esc(e)}</code>`:''}</td><td>${esc(c)}</td></tr>`).join('');
+}
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=R.find(r=>r.id===b.dataset.id);render()});
+document.getElementById('bO').addEventListener('click',()=>{mode='orig';render()});
+document.getElementById('bR').addEventListener('click',()=>{mode='reg';render()});
+render();
+
+const B=[['persName','menciones con @ref',68],['reg','menciones con regularización',34],['unclear','menciones con lectura dudosa',12],['expan','menciones con abreviatura expandida',5],['@ref de 1845','identificadores heredados',10],['comentarios','«she\'s / he\'s in 1845»',10],['@cert / relation','certeza o vínculo explícito',0]];
+const mx=Math.max(...B.map(b=>b[2]));
+document.getElementById('bars').innerHTML=B.map(([t,d,n])=>`<div class="bar"><span><code>${t}</code><br><span class="note">${d}</span></span><span class="track"><span class="fill ${t==='comentarios'||t==='@ref de 1845'?'w':''}" style="width:${n/mx*100}%;display:block"></span></span><b>${n}</b></div>`).join('');
+
+document.getElementById('expA').innerHTML=hl(R[3].xml);
+document.getElementById('expB').innerHTML=hl(`<!-- en el texto -->
+<persName ref="#c000559" cert="medium"
+  resp="#editores">
+  <forename><choice>
+    <orig><unclear reason="trazo">Felis</unclear></orig>
+    <reg resp="#editores">Félix</reg>
+  </choice></forename> …
+</persName>
+
+<!-- en la personografía -->
+<person xml:id="c000559">
+  <sex value="M" ana="#deducido"/>
+  <state ana="#nacido-libre"/>
+  <age when="1849">10</age>
+</person>
+<relation name="mismaPersona"
+  active="#c000855" passive="#c000559"
+  cert="medium" resp="#editores"/>`);
+
+const Q=[['¿Cuántas personas aparecen tanto en 1845 como en 1849?','Solo leyendo comentarios o comparando refs a mano','Contando los relation «mismaPersona»'],
+['¿Qué identificaciones son conjeturas?','No consultable','Filtro por @cert'],
+['¿Qué nombres fueron modernizados con dudas?','Solo en comentarios','reg con @resp y unclear con @reason'],
+['¿Quiénes nacieron libres?','Por la división (lista 2)','Por state en la persona'],
+['¿El sexo lo dice el documento o lo deduce el editor?','No distinguible en el texto','ana="#deducido"'],
+['Riesgo de convertir hipótesis en datos','Bajo: la duda queda informal','Alto: la conjetura se vuelve consultable como hecho']];
+document.getElementById('rbody').innerHTML=Q.map(([a,b,c],i)=>`<tr><td>${esc(a)}</td><td class="${i<5?'ko':'ok'}">${esc(b)}</td><td class="${i<5?'ok':'ko'}">${esc(c)}</td></tr>`).join('');
+
+const S=[['Ficha documental','Caracterizar la fuente: procedencia, folios, listas, clases y finalidad administrativa (decreto de 1842).'],
+['Correspondencias','Cotejar capa por capa: facsímil, transcripción, XML e interfaz, registro por registro.'],
+['Matriz de decisiones','Clasificar cada decisión en las ocho categorías, con fragmento, ruta XML y consecuencia.'],
+['Consultas','Correr XPath sobre los archivos para medir qué información se puede recuperar y cuál no.'],
+['Contraste','Comparar 1845 con 1849 y lo declarado con lo implementado y lo posibilitado.'],
+['Recodificación','Codificar un fragmento de otra manera y repetir las consultas para ver qué cambia.']];
+document.getElementById('steps').innerHTML=S.map(([t,d],i)=>`<div class="step"><b>${i+1}. ${t}</b>${esc(d)}</div>`).join('');
+}
+</script>
+</body>
+</html>
